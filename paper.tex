@@ -41,7 +41,7 @@ For $0<c<1$ put
  B_c(X)=\#\{2\le n\le X:\ Q(n)\ge (1-c)(\log n)^2\}.
 \]
 K\i ral \cite{kiral} used the Chinese remainder theorem and the larger sieve
-to obtain $B_c(X)\le X^{c/2+o(1)}$. We improve the exponent for every fixed $c$.
+to obtain $B_c(X)\le X^{c/2+o(1)}$. We improve K\i ral's exponent for every fixed $c$.
 
 \begin{theorem}\label{th:fixed}
 Let $0<c<1$ be fixed and put $b=1-c$. As $X\to\infty$,
@@ -59,7 +59,13 @@ $0.05$. As $c\downarrow0$, the new exponent is $c^2/4+O(c^3)$.
 The exponent remains positive. This estimate concerns the frequency of
 exceptions and does not establish their eventual absence.
 
-A second bound applies to a varying cutoff $y=y(k)$. Let $H(k,y)$ count
+For sufficiently small fixed $c>0$, Lu \cite[Thm.~1]{lu} obtains the
+stronger bound $B_c(X)=O_c(\log X)$ by controlling common divisors of
+two disjoint products. His estimate also allows a small total weight
+of missed primes. Theorem~\ref{th:fixed} covers the entire range $0<c<1$.
+Our second result allows the permitted residues to vary arbitrarily.
+
+For a varying cutoff $y=y(k)$, let $H(k,y)$ count
 integers $\e^k\le n<\e^{k+1}$ with $Q(n)\ge y$. Write
 \[
  W=\sum_{k<p<y}\log p,\qquad \Delta=\max\{0,k(k+1)-W\},
@@ -284,6 +290,9 @@ See also \href{https://www.erdosproblems.com/1181}{Problem 1181}.
 \bibitem{kiral} B. C. K\i ral,
 \href{https://aixiv.online/abs/2611.03224}{An exceptional-set bound for Erd\H os problem 1181},
 preprint, 27 November 2026, \href{https://zenodo.org/records/24596565}{Zenodo 24596565}.
+\bibitem{lu} Z. Lu,
+\href{https://zenodo.org/records/25556706}{The least prime missing from a short product},
+preprint, 23 December 2026, Zenodo 25556706.
 \bibitem{del} P. Delsarte, An algebraic approach to the association schemes
 of coding theory, \emph{Philips Res. Rep. Suppl.} \textbf{10} (1973).
 \bibitem{mrrw} R. J. McEliece, E. R. Rodemich, H. Rumsey, Jr., and L. R. Welch,

@@ -19,6 +19,8 @@ $$
 
 This improves the exponent $c/2$ of [Berke Can Kıral](https://aixiv.online/abs/2611.03224). At $c=0.1$ the new exponent is about $0.0026334$.
 
+**Comparison added on 23 December.** [ZeHua Lu, Theorem 1](https://zenodo.org/records/25556706) gives a stronger logarithmic bound for all sufficiently small fixed $c>0$, even allowing a prescribed total weight of missed primes. That preprint appeared earlier on the same day. The contribution here is a bound across the full range $0<c<1$ and a separate estimate for arbitrary residue lists.
+
 We also treat cutoffs that vary from block to block. For $k<y\le 2k^2$ put
 
 $$
