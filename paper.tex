@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Small primes in logarithmic intervals},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-1181-missing-primes}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 1181\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Small primes in logarithmic intervals}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\bmr}{\binom{N}{r}}
+\newcommand{\hsec}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\begin{document}
+{\noindent\LARGE\bfseries\color{ink}Small primes in logarithmic intervals\par}
+\smallskip
+{\noindent\large\color{teal}An exceptional-set estimate for Erd\H os problem 1181\par}
+\medskip
+{\noindent Javi Lopez\hfill 23 December 2026\par}
+\medskip\hrule
+\section{Results}
+Write $Q(n)$ for the least prime dividing none of the integers
+$n+1,\ldots,n+\lfloor\log n\rfloor$. All logarithms are natural.
+Erd\H os and Pomerance \cite[p.~78]{erdos} asked whether there is an absolute
+$c>0$ such that $Q(n)<(1-c)(\log n)^2$ for all sufficiently large $n$.
+For $0<c<1$ put
+\[
+ B_c(X)=\#\{2\le n\le X:\ Q(n)\ge (1-c)(\log n)^2\}.
+\]
+K\i ral \cite{kiral} used the Chinese remainder theorem and the larger sieve
+to obtain $B_c(X)\le X^{c/2+o(1)}$. We improve the exponent for every fixed $c$.
+
+\begin{theorem}\label{th:fixed}
+Let $0<c<1$ be fixed and put $b=1-c$. As $X\to\infty$,
+\[
+ B_c(X)\le X^{G(b)+o(1)},\qquad
+ G(b)=\begin{cases}
+ (1-\sqrt b)^2 & 1/4\le b<1,\\
+ 1/2-b & 0<b<1/4.
+ \end{cases}
+\]
+\end{theorem}
+
+For instance, $c=1/10$ gives $G(9/10)=0.0026334\ldots$ in place of
+$0.05$. As $c\downarrow0$, the new exponent is $c^2/4+O(c^3)$.
+The exponent remains positive. This estimate concerns the frequency of
+exceptions and does not establish their eventual absence.
+
+A second bound applies to a varying cutoff $y=y(k)$. Let $H(k,y)$ count
+integers $\e^k\le n<\e^{k+1}$ with $Q(n)\ge y$. Write
+\[
+ W=\sum_{k<p<y}\log p,\qquad \Delta=\max\{0,k(k+1)-W\},
+\]
+where $p$ runs over primes.
+
+\begin{theorem}\label{th:weighted}
+Suppose $k<y\le 2k^2$ and $\Delta=o(k^2)$ as the integer $k\to\infty$. Then
+\[
+ \log(1+H(k,y))\ll \log k+\frac{\Delta^2}{k^3}.
+\]
+The bound also holds for the number of integers in this block whose
+residue at each prime $k<p<y$ belongs to a prescribed list of at most
+$k$ residues, with a separate list for each prime.
+\end{theorem}
+
+In particular the count is polynomial in $k$ if
+$\Delta=O(k^{3/2}\sqrt{\log k})$. The hypothesis uses the actual sum
+of logarithms of primes. We make no approximation of $W$ by $y$ at that scale.
+
+For arbitrary lists the $\log k$ term is necessary. Take $y=2k^2$,
+so $\Delta=0$ for large $k$ by the prime number theorem. Choose any
+$k$ distinct integers in the block and at each prime list their residues.
+The count is then at least $k$.
+
+\newpage
+\section{A finite bound for coincidences}
+Each prime in our sieve records which of the $k$ consecutive integers it
+divides. Two starts with the same record at a prime are congruent modulo
+that prime. Thus many common records force a large difference between
+the starts. We bound the number of possible records using the linear
+programming method for codes \cite{del,mrrw}, in the spectral form of
+Navon and Samorodnitsky \cite{ns}. See also \cite[Thm.~16]{mixed} for mixed
+alphabets. We give the finite argument with coordinate weights because
+both the alphabet size and the length will vary.
+
+Take $k\ge2$ and $\Omega=(\Z/k\Z)^N$. Let $w_i>0$ and $W=\sum_i w_i$.
+The agreement of $x,y\in\Omega$ is $\sum_{i:x_i=y_i} w_i$.
+Let $e_i$ denote the $i$th unit vector and put
+\[
+ (A_wg)(u)=\sum_{i=1}^{N}w_i\sum_{a=1}^{k-1}g(u+a e_i).
+\]
+We write $A$ for the case where every $w_i=1$.
+
+\begin{lemma}\label{lem:lp}
+Suppose distinct words in $C\subseteq\Omega$ have agreement at most $D<W$.
+Put $T=kD-W$. If a nonzero $g:\Omega\to[0,\infty)$ satisfies
+$A_wg\ge\mu g$ pointwise with $\mu>T$, then
+\[
+ |C|\le \frac{k(W-D)}{\mu-T}\,|\supp g|.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $C\ne\varnothing$. For $v,x\in\Omega$ use the characters
+$\chi_v(x)=\exp(2\pi\ii\,v\cdot x/k)$. Define
+\[
+ G(x)=\sum_v g(v)\chi_v(x),\qquad
+ K(x)=k\sum_{i:x_i=0}w_i-W,\qquad h=A_wg-Tg.
+\]
+Summing first over the $k-1$ nonzero changes in each coordinate gives
+$\sum_v h(v)\chi_v(x)=(K(x)-T)G(x)$. Indeed the corresponding geometric
+sum is $k-1$ if $x_i=0$ and $-1$ otherwise, also for composite $k$.
+The off-diagonal terms in the next sum are nonpositive, so
+\[
+ S=\sum_{x,y\in C}(K(x-y)-T)|G(x-y)|^2
+ \le |C|\, k(W-D)\Big(\sum_v g(v)\Big)^2 .
+\]
+On expanding $(K-T)G$ and $\overline{G}$ instead, we get
+\[
+ S=\sum_{v,z}h(v)g(z)\left|\sum_{x\in C}\chi_{v-z}(x)\right|^2
+ \ge |C|^2(\mu-T)\sum_v g(v)^2.
+\]
+Here $h\ge(\mu-T)g\ge0$, so we may keep just $v=z$. Cauchy--Schwarz
+on $\supp g$ gives the assertion.
+\end{proof}
+\newpage
+\section{An explicit test function}
+For $u\ge1$, $L\ge0$ integers with $r=u+L<N$ put
+\[
+ V=(k-1)(N-r),\qquad
+ \lambda=u(k-2)+\left(2-\frac{2}{L+1}\right)\sqrt{uV}.
+\]
+\begin{lemma}\label{lem:band}
+For $w_i\ge m>0$ there is a nonzero $g\ge0$ with $A_wg\ge m\lambda g$
+and $|\supp g|\le \bmr k^r$.
+\end{lemma}
+\begin{proof}
+Set $t=\sqrt{u/V}$ and $P(i)=(i+1)(L+1-i)$. On words of Hamming
+weight $j$ (number of nonzero coordinates) give $g$ the value
+\[
+ g_j=\begin{cases}
+ t^{j-u}P(j-u)&u\le j\le r,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+On the band, changing one coordinate gives
+\[
+ (Ag)_j=jg_{j-1}+j(k-2)g_j+(k-1)(N-j)g_{j+1}.
+\]
+For $i=j-u$ we have $P(-1)=P(L+1)=0$ and $P(i)\ge L+1$. Thus
+\begin{align*}
+ (Ag)_j&\ge u(k-2)g_j+t^i\sqrt{uV}\big(P(i-1)+P(i+1)\big)\\
+       &=u(k-2)g_j+t^i\sqrt{uV}\big(2P(i)-2\big)\ge\lambda g_j.
+\end{align*}
+Outside the band $Ag\ge0$. Since $A_wg\ge mAg$, this proves the
+pointwise bound. Every word in the support has its nonzero positions
+inside some $r$-set, with at most $k^r$ assignments on that set.
+\end{proof}
+
+\hsec{Application to residues.}
+Let $\mathcal S$ be a set of nonnegative integers at most $X_0$.
+Assume it occupies at most $k$ residues at each of $N$ distinct primes
+$p_i$. Label the occupied residues injectively by elements of $\Z/k\Z$
+at each coordinate. Use $w_i=\log p_i$ and put $W=\sum_i w_i$.
+If two distinct integers $x,y$ have equal labels at the indices in $I$, then
+\[
+ \prod_{i\in I}p_i\mid |x-y|,\qquad
+ \sum_{i\in I}w_i\le \log|x-y|\le\log X_0.
+\]
+For $\log X_0\le D<W$ this also makes the word map injective.
+With $0<m\le\min_i w_i$ and $m\lambda>kD-W$, the two lemmas give
+\begin{equation}\label{eq:mass}
+ |\mathcal S|\le
+ \frac{k(W-D)}{m\lambda-(kD-W)}\,\bmr k^r .
+\end{equation}
+For an interval covering a prime $p_i>k$ the label can simply be
+the unique shift in $\{1,\ldots,k\}$ at which $p_i$ divides $x+j$.
+
+\newpage
+\section{Fixed cutoffs}
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Work on the block $\e^k\le n<\e^{k+1}$. Each exceptional start covers
+all primes in $[B,bk^2)$, where $B=\lceil k^2/\log k\rceil>k$ for
+large $k$. Fix $0\le z\le1-b$ and set aside
+\[
+ s=\left\lfloor\frac{zk}{2\log k}\right\rfloor
+\]
+of these primes. Partition the starts by their labels at the $s$ primes.
+There are at most $k^s\le\exp(zk/2)$ parts. By the prime number theorem,
+the number of remaining primes is $N=(b+o(1))k^2/(2\log k)$.
+
+Use unit weights on these $N$ coordinates and put
+\[
+ D=\left\lfloor\frac{k+1}{\log B}\right\rfloor-s
+   =(1-z+o(1))\,\frac{k}{2\log k}.
+\]
+We have $0\le D<N$ for large $k$. Within any one part, $D+1$
+coincidences would make the difference of distinct starts divisible by
+a product of size at least $B^{s+D+1}>\e^{k+1}$. This is impossible,
+so the words are distinct with at most $D$ agreements.
+
+Take fixed $a>(\sqrt{(1-z)/b}-1)^2$. Choose
+$r=\lfloor aN/k\rfloor$, $L=\lfloor\sqrt r\rfloor$ and $u=r-L$.
+Then $r\to\infty$, $u\sim r$ and $r=o(N)$. In the notation of
+Lemma~\ref{lem:band},
+\[
+ \frac{\lambda}{N}\longrightarrow a+2\sqrt a
+ >\frac{1-z}{b}-1=\lim_{k\to\infty}\frac{kD-N}{N}.
+\]
+The two lemmas give at most $O(k)\bmr k^r$ starts per part. The
+constant may depend on $b,z,a$. Using $\binom{N}{r}\le(\e N/r)^r$ gives
+\[
+ \log\!\left(\bmr k^r\right)\le r\log(\e Nk/r)
+ =r\big(2\log k+O(1)\big)=(ab+o(1))k.
+\]
+Thus the logarithm of one plus the block count, divided by $k$, has
+limsup at most $z/2+ab$. Taking the infimum over $a$ bounds it by
+\[
+ F_b(z)=z/2+\big(\sqrt{1-z}-\sqrt b\big)^2.
+\]
+Since $F'_b(z)=-1/2+\sqrt{b/(1-z)}$, the minimum occurs at
+$z=\max(0,1-4b)$ and equals $G(b)$. Summing over at most $1+\log X$
+blocks gives the result, with the bounded initial blocks absorbed.
+\end{proof}
+
+For $b\ge1/4$ the gain $c/2-G(b)$ is
+$(1-\sqrt b)(3\sqrt b-1)/2$. For $b<1/4$ it is $b/2$.
+The largest gain in the exponent is $1/6$, at $b=4/9$.
+\newpage
+\section{Cutoffs controlled by prime mass}
+\begin{proof}[Proof of Theorem~\ref{th:weighted}]
+Apply \eqref{eq:mass} to the primes $k<p<y$ with $X_0=\lfloor\e^{k+1}\rfloor$,
+$D=k+1$ and $m=\log k$. Since $W\ge k(k+1)-\Delta$, we have
+$W>D$ for large $k$ and $N\ge W/\log(2k^2)\gg k^2/\log k$. Take
+\[
+ L=1,\qquad
+ u=1+\left\lceil\frac{8\Delta^2}{(k-1)Nm^2}\right\rceil,\qquad r=u+1.
+\]
+Then $r=O(1+\Delta^2/(k^3\log k))=o(N)$. For large $k$,
+\[
+ m\lambda\ge m\sqrt{u(k-1)N/2}\ge 2\Delta,\qquad
+ m\lambda\gg k^{3/2}\sqrt{\log k}.
+\]
+It follows that $m\lambda-(kD-W)\ge m\lambda/2>0$. The prefactor in
+\eqref{eq:mass} is at most polynomial in $k$, since
+$W\le 2k^2\log(2k^2)$. The logarithm of the volume factor is at most
+$r\log(Nk)\ll \log k+\Delta^2/k^3$. This proves both assertions.
+\end{proof}
+
+\hsec{Formal verification.}
+The \href{\repo}{GitHub repository} contains the article, source files,
+Lean proofs and reproducible checks. In the namespace \texttt{Packing},
+\texttt{finite\_sieve} proves the finite estimate used in Section~4,
+including the partition by $s$ primes. Take $X=\lceil\e^{k+1}\rceil$
+there. The declarations \texttt{weighted\_sieve} and
+\texttt{weighted\_prime\_hits} give \eqref{eq:mass} for residue labels and
+prime hits. The formal proofs include both lemmas. The choice of asymptotic
+parameters, use of the prime number theorem and limiting arguments are
+proved in the text.
+
+\hsec{Attribution.}
+Javi Lopez used OpenAI Codex (GPT-6) extensively for the mathematical
+research, proof development, formalization, checks and writing.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{erdos} P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1979-23.pdf}{Some unconventional problems in number theory},
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{33} (1979), 71--80.
+See also \href{https://www.erdosproblems.com/1181}{Problem 1181}.
+\bibitem{kiral} B. C. K\i ral,
+\href{https://aixiv.online/abs/2611.03224}{An exceptional-set bound for Erd\H os problem 1181},
+preprint, 27 November 2026, \href{https://zenodo.org/records/24596565}{Zenodo 24596565}.
+\bibitem{del} P. Delsarte, An algebraic approach to the association schemes
+of coding theory, \emph{Philips Res. Rep. Suppl.} \textbf{10} (1973).
+\bibitem{mrrw} R. J. McEliece, E. R. Rodemich, H. Rumsey, Jr., and L. R. Welch,
+New upper bounds on the rate of a code via the Delsarte--MacWilliams
+inequalities, \emph{IEEE Trans. Inform. Theory} \textbf{23} (1977), 157--166.
+\bibitem{ns} M. Navon and A. Samorodnitsky,
+\href{https://arxiv.org/abs/math/0702425}{Linear programming bounds for codes via a covering argument},
+\emph{Discrete Comput. Geom.} \textbf{41} (2009), 199--207.
+\bibitem{mixed} Y. Yehezkeally, H. Al Kim, S. Puchinger and A. Wachter-Zeh,
+\href{https://arxiv.org/abs/2212.09314}{Bounds on mixed codes with finite alphabets},
+arXiv:2212.09314 (2022).
+\end{thebibliography}
+\endgroup
+\end{document}
