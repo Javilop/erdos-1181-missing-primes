@@ -27,7 +27,7 @@
 \begin{document}
 {\noindent\LARGE\bfseries\color{ink}Small primes in logarithmic intervals\par}
 \smallskip
-{\noindent\large\color{teal}An exceptional-set estimate for Erd\H os problem 1181\par}
+{\noindent\large\color{teal}A subpower bound for the exceptions in Erd\H os problem 1181\par}
 \medskip
 {\noindent Javi Lopez\hfill 23 December 2026\par}
 \medskip\hrule
@@ -41,12 +41,123 @@ For $0<c<1$ put
  B_c(X)=\#\{2\le n\le X:\ Q(n)\ge (1-c)(\log n)^2\}.
 \]
 K\i ral \cite{kiral} used the Chinese remainder theorem and the larger sieve
-to obtain $B_c(X)\le X^{c/2+o(1)}$. We improve K\i ral's exponent for every fixed $c$.
+to obtain $B_c(X)\le X^{c/2+o(1)}$. We obtain a subpower bound over the
+entire range of fixed constants.
 
-\begin{theorem}\label{th:fixed}
-Let $0<c<1$ be fixed and put $b=1-c$. As $X\to\infty$,
+\begin{theorem}\label{th:rank}
+For every fixed $0<c<1$, put $b=1-c$. As $X\to\infty$,
 \[
- B_c(X)\le X^{G(b)+o(1)},\qquad
+ \log(1+B_c(X))\le
+ \big(2\log(1+2/b)+o(1)\big)\frac{\log X}{\log\log X}.
+\]
+In particular $B_c(X)\ll_{c,\delta} X^\delta$ for every fixed $\delta>0$ (with $c$ fixed).
+\end{theorem}
+
+For sufficiently small fixed $c>0$, Lu \cite[Thm.~1]{lu} obtains
+the stronger $O_c(\log X)$ by controlling common divisors of disjoint
+products. His estimate also allows a small total weight of missed primes.
+Neither bound establishes eventual absence of exceptions.
+
+\hsec{The mechanism.}
+There is one row for each prime and one column for each possible start.
+An entry records the position hit by the prime. Every large minor
+bordered by the starts acquires a large divisor. Hadamard's inequality
+then forces low rank. The entries also record actual distances along
+an interval. This makes widely separated starts give separated columns,
+which we count by volume in their span.
+
+\begin{theorem}\label{th:block}
+Let $0<b_k\le 1$ with $\log(1/b_k)=o(\log k)$, put $y=b_k k^2$ and let
+$\mathcal P$ consist of the primes in $[y/\log k,y)$. For each
+$p\in\mathcal P$ prescribe any interval of $k$ consecutive residues
+modulo $p$. Let $A$ consist of the integers in $[\e^k,\e^{k+1})$
+belonging to all the prescribed intervals. Then
+\[
+ \log(1+|A|)\le (2+o(1))\log(1+2/b_k)\,\frac{k}{\log k}=o(k).
+\]
+\end{theorem}
+
+Taking the interval to be $-1,\ldots,-k$ gives a subpower bound
+even at cutoffs $k^{2-o(1)}$. The interval sieve of Croot, Mao and
+Yip \cite[Thm.~1.3]{cmy} proves a stronger structural conclusion under
+different size hypotheses. Its proof also groups primes according to
+residue differences. Here that count supplies separation and the
+determinant supplies the dimension.
+
+\newpage
+\section{Small rank and separated columns}
+
+\begin{proof}[Proof of Theorem~\ref{th:block}]
+Assume $|A|\ge2$. For each $p$ write the allowed interval as
+$a_p-\{1,\ldots,k\}$ modulo $p$. Let $i_p(n)\in\{1,\ldots,k\}$
+satisfy $n+i_p(n)\equiv a_p\pmod p$, uniquely for large $k$.
+Fix $n_0\in A$ and take the integer rows indexed by $n\in A$
+\[
+ N=(n-n_0)_n,\qquad v_p=(i_p(n)-i_p(n_0))_n .
+\]
+Then $v_p+N$ vanishes modulo $p$.
+
+\hsec{Rank.}
+Fix $\epsilon>0$ and let $d=\lceil(2+\epsilon)k/\log k\rceil$.
+If these rows have real rank greater than $d$, extend the nonzero
+row $N$ by $d$ prime rows to an independent set. Some $d+1$ columns
+give a nonzero determinant $T$ on those rows. Adding the first row
+to each other row shows that the product of those $d$ distinct primes
+divides $T$. Hadamard's inequality on the original rows gives
+\[
+ (y/\log k)^d\le |T|\le
+ \e^{k+1} k^d (d+1)^{(d+1)/2}.
+\]
+The logarithm of the lower bound minus $d\log k+\tfrac12(d+1)\log(d+1)$
+is $(1+\epsilon/2+o(1))k$, more than $k+1$. Thus the rank is at most $d$.
+
+\hsec{Separation.}
+For $n,m\in A$ with $|n-m|>k$, set $D=\max_p|i_p(n)-i_p(m)|$.
+For each integer $a$ in $[-D,D]$ the product of the primes
+with $i_p(n)-i_p(m)=a$ divides the nonzero integer $n-m+a$.
+Its absolute value is at most $\e^{k+1}+k$. With $W_0=\sum_{p\in\mathcal P}\log p$,
+the prime number theorem gives
+\[
+ (1+o(1))y=W_0\le (2D+1)(k+2),\qquad
+ D\ge D_0:=\tfrac12(W_0/(k+2)-1)\sim b_k k/2 .
+\]
+
+\hsec{Volume.}
+Keep a largest residue class of $A$ modulo $k+1$. Its distinct
+elements differ by more than $k$. The centered columns
+$(i_p(n)-(k+1)/2)_p$ lie in a space of dimension at most $d+1$,
+since they differ from the columns of the prime rows by one fixed
+vector. In that space with the supremum norm they have norm at most
+$(k-1)/2$ and mutual distances at least $D_0$. Open balls of radius
+$D_0/2$ about the retained columns are disjoint and lie inside the ball
+of radius $(k-1+D_0)/2$. Volume scaling in the span gives
+\[
+ |A|\le (k+1)\big(1+(k-1)/D_0\big)^{d+1}.
+\]
+Take logarithms, divide by $\log(1+2/b_k)\,k/\log k$ and let
+$\epsilon$ decrease to zero after the upper limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rank}]
+Use $k=\lfloor\log n\rfloor$ and $b_k=b$. Each exception hits all primes
+of $\mathcal P$ since $bk^2\le b(\log n)^2$. Sum Theorem~\ref{th:block}
+over $k\le\log X$, using eventual monotonicity of $k/\log k$ with any
+fixed positive slack in the leading constant. The sum costs only
+$O(\log\log X)$ in the logarithm.
+\end{proof}
+
+\newpage
+\section{Arbitrary lists of residues}
+The determinant proof used the interval structure. Here we permit
+each prime to have an arbitrary prescribed list of at most $k$ residues.
+The next two bounds are useful when the labels have no prescribed order.
+\begin{theorem}\label{th:fixed}
+Fix $0<c<1$ and put $b=1-c$. Within each block $k=\lfloor\log n\rfloor$,
+prescribe lists of at most $k$ residues for the primes $k<p<bk^2$.
+Let $B_c^*(X)$ count the integers $2\le n\le X$ meeting these conditions.
+Then, uniformly in the lists,
+\[
+ B_c^*(X)\le X^{G(b)+o(1)},\qquad
  G(b)=\begin{cases}
  (1-\sqrt b)^2 & 1/4\le b<1,\\
  1/2-b & 0<b<1/4.
@@ -55,15 +166,10 @@ Let $0<c<1$ be fixed and put $b=1-c$. As $X\to\infty$,
 \end{theorem}
 
 For instance, $c=1/10$ gives $G(9/10)=0.0026334\ldots$ in place of
-$0.05$. As $c\downarrow0$, the new exponent is $c^2/4+O(c^3)$.
-The exponent remains positive. This estimate concerns the frequency of
-exceptions and does not establish their eventual absence.
-
-For sufficiently small fixed $c>0$, Lu \cite[Thm.~1]{lu} obtains the
-stronger bound $B_c(X)=O_c(\log X)$ by controlling common divisors of
-two disjoint products. His estimate also allows a small total weight
-of missed primes. Theorem~\ref{th:fixed} covers the entire range $0<c<1$.
-Our second result allows the permitted residues to vary arbitrarily.
+$0.05$. As $c\downarrow0$, this exponent is $c^2/4+O(c^3)$.
+For the specific lists of prime hits this gives an alternative bound,
+weaker than Theorem~\ref{th:rank}. It applies unchanged to any lists
+of the same size, even if widely scattered modulo each prime.
 
 For a varying cutoff $y=y(k)$, let $H(k,y)$ count
 integers $\e^k\le n<\e^{k+1}$ with $Q(n)\ge y$. Write
@@ -198,13 +304,14 @@ the unique shift in $\{1,\ldots,k\}$ at which $p_i$ divides $x+j$.
 \newpage
 \section{Fixed cutoffs}
 \begin{proof}[Proof of Theorem~\ref{th:fixed}]
-Work on the block $\e^k\le n<\e^{k+1}$. Each exceptional start covers
-all primes in $[B,bk^2)$, where $B=\lceil k^2/\log k\rceil>k$ for
+Work on the block $\e^k\le n<\e^{k+1}$. It suffices to impose the lists at
+the primes in $[B,bk^2)$, where $B=\lceil k^2/\log k\rceil>k$ for
 large $k$. Fix $0\le z\le1-b$ and set aside
 \[
  s=\left\lfloor\frac{zk}{2\log k}\right\rfloor
 \]
-of these primes. Partition the starts by their labels at the $s$ primes.
+of these primes. Label the allowed residues injectively at each prime.
+Partition the starts by their labels at the $s$ primes.
 There are at most $k^s\le\exp(zk/2)$ parts. By the prime number theorem,
 the number of remaining primes is $N=(b+o(1))k^2/(2\log k)$.
 
@@ -268,14 +375,15 @@ $r\log(Nk)\ll \log k+\Delta^2/k^3$. This proves both assertions.
 
 \hsec{Formal verification.}
 The \href{\repo}{GitHub repository} contains the article, source files,
-Lean proofs and reproducible checks. In the namespace \texttt{Packing},
-\texttt{finite\_sieve} proves the finite estimate used in Section~4,
-including the partition by $s$ primes. Take $X=\lceil\e^{k+1}\rceil$
-there. The declarations \texttt{weighted\_sieve} and
+Lean proofs and reproducible checks. In \texttt{Packing},
+\texttt{prod\_dvd\_det\_of\_row\_add} proves the divisibility of $T$ in
+Section~2. The remaining rank, separation and volume arguments are written.
+The theorem \texttt{finite\_sieve} proves the prime-hit specialization of
+the finite estimate in Section~6, including the partition by $s$ primes.
+Take $X=\lceil\e^{k+1}\rceil$ there. The declarations \texttt{weighted\_sieve} and
 \texttt{weighted\_prime\_hits} give \eqref{eq:mass} for residue labels and
-prime hits. The formal proofs include both lemmas. The choice of asymptotic
-parameters, use of the prime number theorem and limiting arguments are
-proved in the text.
+prime hits. Lean covers both lemmas. Parameter choices and asymptotic
+arguments are proved in the text.
 
 \hsec{Attribution.}
 Javi Lopez used OpenAI Codex (GPT-6) extensively for the mathematical
@@ -293,6 +401,9 @@ preprint, 27 November 2026, \href{https://zenodo.org/records/24596565}{Zenodo 24
 \bibitem{lu} Z. Lu,
 \href{https://zenodo.org/records/25556706}{The least prime missing from a short product},
 preprint, 23 December 2026, Zenodo 25556706.
+\bibitem{cmy} E. Croot, J. Mao and C. H. Yip,
+\href{https://arxiv.org/abs/2510.08862}{An inverse theorem on sets with rich additive structure modulo primes},
+arXiv:2510.08862.
 \bibitem{del} P. Delsarte, An algebraic approach to the association schemes
 of coding theory, \emph{Philips Res. Rep. Suppl.} \textbf{10} (1973).
 \bibitem{mrrw} R. J. McEliece, E. R. Rodemich, H. Rumsey, Jr., and L. R. Welch,

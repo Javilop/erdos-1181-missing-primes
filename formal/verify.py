@@ -5,7 +5,10 @@ import re
 import subprocess as sp
 import tempfile
 
-names = set('''Packing.hamming_packing
+names = set('''Packing.prod_dvd_det_of_row_add_mul
+Packing.prod_dvd_det_of_row_add
+Packing.prod_dvd_det_of_row_sub
+Packing.hamming_packing
 Packing.weightedAdjacency_ge
 Packing.weighted_adjacency_packing
 Packing.weighted_hamming_packing
@@ -46,6 +49,8 @@ if len(rows) != len(names) or {n for n, _ in rows} != names:
 if any(not set(s.split(", ")) <= standard for n, s in rows):
     raise SystemExit("unexpected axioms")
 for label, old, new in [
+    ('det_step', '∣ M.det', '∣ M.det + 1'),
+    ('det_step', 'M (some i) j + M none j', 'M (some i) j + 2 * M none j'),
     ('finite_sieve', 't + D + 1', 't + D + 2'),
     ('finite_sieve', '≤ (k : ℝ)^t', '< (k : ℝ)^t'),
     ('finite_sieve', 'D < N', 'D ≤ N'),

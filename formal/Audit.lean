@@ -1,11 +1,12 @@
 module
 
 public import Weighted
+public import RankDiv
 
 public section
 set_option autoImplicit false
 
-/-! Independent type checks of the three arithmetic interfaces. -/
+/-! Independent type checks of the four arithmetic interfaces. -/
 
 open Packing Finset
 namespace Interfaces
@@ -47,6 +48,12 @@ theorem weighted_prime_hits (S : Finset ℕ) (X : ℕ) (hS : ∀ x ∈ S, x ≤ 
       (N.choose (u+L) * (k : ℝ)^(u+L)) :=
   Packing.weighted_prime_hits S X hS p hinj hp hhit m hm hw D hX hD hk hu hr hgap
 
+theorem det_step {ι : Type} [Fintype ι] [DecidableEq ι]
+    (M : Matrix (Option ι) (Option ι) ℤ) (p : ι → ℤ)
+    (h : ∀ i j, p i ∣ M (some i) j + M none j) :
+    (∏ i, p i) ∣ M.det :=
+  Packing.prod_dvd_det_of_row_add M p h
+
 end Interfaces
 
 #print axioms Packing.hamming_packing
@@ -73,3 +80,6 @@ end Interfaces
 #print axioms Packing.weighted_prime_hits
 
 end
+#print axioms Packing.prod_dvd_det_of_row_add_mul
+#print axioms Packing.prod_dvd_det_of_row_add
+#print axioms Packing.prod_dvd_det_of_row_sub

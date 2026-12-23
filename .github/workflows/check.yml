@@ -16,13 +16,14 @@ jobs:
           persist-credentials: false
       - run: sha256sum --check SHA256SUMS
       - run: python3 -B checks/codes.py
+      - run: python3 -B checks/minors.py
       - name: Install TeX and Poppler
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - run: bash checks/build.sh
   formal:
-    name: Finite sieves, 22 axiom reports and fresh replay
+    name: Determinants and sieves, 25 axiom reports and fresh replay
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:

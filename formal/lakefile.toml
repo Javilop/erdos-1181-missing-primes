@@ -25,3 +25,6 @@ name = "Sieve"
 
 [[lean_lib]]
 name = "Weighted"
+
+[[lean_lib]]
+name = "RankDiv"

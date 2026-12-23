@@ -8,18 +8,23 @@ Let $Q(n)$ be the least prime that divides none of the next $\lfloor\log n\rfloo
 
 ## The estimates
 
-For each fixed $0<c<1$ put $b=1-c$. The number of integers $2\le n\le X$ with $Q(n)\ge b(\log n)^2$ is at most $X^{G(b)+o(1)}$, where
+For each fixed $0<c<1$ put $b=1-c$. Write $B_c(X)$ for the number of integers $2\le n\le X$ with $Q(n)\ge b(\log n)^2$. The main bound is
 
 $$
-G(b)=\begin{cases}
-(1-\sqrt b)^2 & b\ge 1/4, \\
-1/2-b & b<1/4.
-\end{cases}
+\log(1+B_c(X))\le \left(2\log(1+2/b)+o(1)\right)\frac{\log X}{\log\log X}.
 $$
 
-This improves the exponent $c/2$ of [Berke Can Kıral](https://aixiv.online/abs/2611.03224). At $c=0.1$ the new exponent is about $0.0026334$.
+In particular the count grows more slowly than every positive power of $X$. Theorem 2 gives the interval version. It allows unrelated translations at each prime, and the cutoff in a block may fall to $k^{2-o(1)}$ for $k=\lfloor\log n\rfloor$.
 
-**Comparison added on 23 December.** [ZeHua Lu, Theorem 1](https://zenodo.org/records/25556706) gives a stronger logarithmic bound for all sufficiently small fixed $c>0$, even allowing a prescribed total weight of missed primes. That preprint appeared earlier on the same day. The contribution here is a bound across the full range $0<c<1$ and a separate estimate for arbitrary residue lists.
+[Berke Can Kıral](https://aixiv.online/abs/2611.03224) obtained exponent $c/2$. [ZeHua Lu, Theorem 1](https://zenodo.org/records/25556706) gives a stronger logarithmic bound for sufficiently small fixed $c>0$, even allowing a prescribed total weight of missed primes. That preprint appeared earlier on 23 December. Our subpower bound applies throughout $0<c<1$.
+
+## How the determinant enters
+
+Make a matrix with one column per start and one row per prime. The entry is the position where the prime divides a number in the interval. Center the rows by subtracting one reference column. After adjoining the row of differences of starts, a large minor containing it has too many prime divisors for its size. This bounds the dimension. The same divisibility, used on pairs of starts, separates the columns. The last step packs disjoint balls in their span.
+
+## Arbitrary lists
+
+If each prime $k<p<bk^2$ allows an arbitrary list of at most $k$ residues, Theorem 3 gives the earlier bound $X^{G(b)+o(1)}$ where $G(b)=(1-\sqrt b)^2$ for $b\ge 1/4$ and $G(b)=1/2-b$ otherwise.
 
 We also treat cutoffs that vary from block to block. For $k<y\le 2k^2$ put
 
@@ -41,19 +46,20 @@ Write one symbol per prime recording which of the shifts it divides. Equal symbo
 
 ## Verification
 
-The [formal guide](formal/README.md) maps the arithmetic statements and the proof of the finite bounds to Lean. The optimization, prime number theorem and asymptotic deductions are in Sections 4 and 5 of the paper. These parts are written proofs.
+[Lean 4](formal/README.md) proves the determinant divisibility in Section 2, the two finite coding lemmas and the finite prime-hit estimates. Hadamard's inequality, the rank and volume argument, the passage to the asymptotic bounds and the prime number theorem application are written proofs. Examples in [minors.py](checks/minors.py) cover 105 translated interval systems, 2,836 pairs of separated starts and 3,675 minors, with an altered row as a negative control.
 
 From the repository root, using Python 3, Poppler and either Tectonic or pdfLaTeX with the listed packages, run
 
 ```sh
 sha256sum --check SHA256SUMS
 python3 -B checks/codes.py
+python3 -B checks/minors.py
 bash checks/build.sh
 ```
 
 On macOS use `shasum -a 256 -c SHA256SUMS`. The finite checks enumerate 131,581 nonempty codes, make 331,751 exact bound comparisons, check 1,810,760 radial rows with cleared radicals and test 33,387 pairs of prime hits. Fourier identities on small alphabets use floating point as a diagnostic. The proofs do not depend on these tests.
 
-[GitHub Actions](.github/workflows/check.yml) also builds Lean, checks axiom reports, rejects ten altered interfaces and runs a fresh kernel replay.
+[GitHub Actions](.github/workflows/check.yml) also builds Lean, checks axiom reports, rejects twelve altered interfaces and runs a fresh kernel replay.
 
 ## Attribution and licensing
 
