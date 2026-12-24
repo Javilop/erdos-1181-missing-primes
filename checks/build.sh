@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 import unicodedata
 s = unicodedata.normalize("NFKC",Path(sys.argv[1]).read_text())
-for w in ("Small primes in", "Theorem 1", "Lemma 1", "Theorem 2", "Theorem 3", "Theorem 4", "separated columns", "Formal verification", "References"):
+for w in ("Small primes in", "Theorem 1", "Lemma 1", "Theorem 2", "Theorem 3", "Theorem 4", "Theorem 5", "Scope, attribution", "separated columns", "Formal verification", "References"):
     if w not in s:
         sys.exit("Missing text: "+w)
 if any(w in s for w in ("\0", "\ufffd", "??")):

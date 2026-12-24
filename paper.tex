@@ -27,9 +27,9 @@
 \begin{document}
 {\noindent\LARGE\bfseries\color{ink}Small primes in logarithmic intervals\par}
 \smallskip
-{\noindent\large\color{teal}A subpower bound for the exceptions in Erd\H os problem 1181\par}
+{\noindent\large\color{teal}Counting intervals that meet a variable set of primes\par}
 \medskip
-{\noindent Javi Lopez\hfill 23 December 2026\par}
+{\noindent Javi Lopez\hfill Revised \enspace$\cdot$\enspace 24 December 2026\par}
 \medskip\hrule
 \section{Results}
 Write $Q(n)$ for the least prime dividing none of the integers
@@ -41,10 +41,10 @@ For $0<c<1$ put
  B_c(X)=\#\{2\le n\le X:\ Q(n)\ge (1-c)(\log n)^2\}.
 \]
 K\i ral \cite{kiral} used the Chinese remainder theorem and the larger sieve
-to obtain $B_c(X)\le X^{c/2+o(1)}$. We obtain a subpower bound over the
-entire range of fixed constants.
+to obtain $B_c(X)\le X^{c/2+o(1)}$. Yu \cite[Thm.~1]{yu} proved the
+following estimate by bounding the rank of the hit matrix and packing its columns.
 
-\begin{theorem}\label{th:rank}
+\begin{theorem}[Yu]\label{th:rank}
 For every fixed $0<c<1$, put $b=1-c$. As $X\to\infty$,
 \[
  \log(1+B_c(X))\le
@@ -58,13 +58,12 @@ the stronger $O_c(\log X)$ by controlling common divisors of disjoint
 products. His estimate also allows a small total weight of missed primes.
 Neither bound establishes eventual absence of exceptions.
 
-\hsec{The mechanism.}
-There is one row for each prime and one column for each possible start.
-An entry records the position hit by the prime. Every large minor
-bordered by the starts acquires a large divisor. Hadamard's inequality
-then forces low rank. The entries also record actual distances along
-an interval. This makes widely separated starts give separated columns,
-which we count by volume in their span.
+\hsec{Partial coverage.}
+Theorem~\ref{th:sample} counts starts hitting even a small fixed fraction
+of the prime weight below $k^2$, where $k=\lfloor\log n\rfloor$. Different
+starts can hit different primes. We sample primes and count pairs with
+nearby hit positions to apply Yu's argument without a common set of hits.
+First we record a translated version of his bound.
 
 \begin{theorem}\label{th:block}
 Let $0<b_k\le 1$ with $\log(1/b_k)=o(\log k)$, put $y=b_k k^2$ and let
@@ -77,12 +76,10 @@ belonging to all the prescribed intervals. Then
 \]
 \end{theorem}
 
-Taking the interval to be $-1,\ldots,-k$ gives a subpower bound
-even at cutoffs $k^{2-o(1)}$. The interval sieve of Croot, Mao and
-Yip \cite[Thm.~1.3]{cmy} proves a stronger structural conclusion under
-different size hypotheses. Its proof also groups primes according to
-residue differences. Here that count supplies separation and the
-determinant supplies the dimension.
+Taking $a_p=0$ in the notation below gives the natural intervals of residues.
+Croot, Mao and Yip \cite[Thm.~1.3]{cmy} group primes by residue differences
+to obtain a structural conclusion under different size hypotheses.
+Section~\ref{sec:scope} records the correction to the original attribution.
 
 \newpage
 \section{Small rank and separated columns}
@@ -150,7 +147,8 @@ $O(\log\log X)$ in the logarithm.
 \section{Arbitrary lists of residues}
 The determinant proof used the interval structure. Here we permit
 each prime to have an arbitrary prescribed list of at most $k$ residues.
-The next two bounds are useful when the labels have no prescribed order.
+Yu \cite[Thm.~11]{yu9} obtained the exponent below for the prime-hit problem.
+We state the bound for arbitrary lists and give a finite certificate.
 \begin{theorem}\label{th:fixed}
 Fix $0<c<1$ and put $b=1-c$. Within each block $k=\lfloor\log n\rfloor$,
 prescribe lists of at most $k$ residues for the primes $k<p<bk^2$.
@@ -188,9 +186,9 @@ residue at each prime $k<p<y$ belongs to a prescribed list of at most
 $k$ residues, with a separate list for each prime.
 \end{theorem}
 
-In particular the count is polynomial in $k$ if
-$\Delta=O(k^{3/2}\sqrt{\log k})$. The hypothesis uses the actual sum
-of logarithms of primes. We make no approximation of $W$ by $y$ at that scale.
+In particular the count is polynomial in $k$ if $\Delta=O(k^{3/2}\sqrt{\log k})$.
+The hypothesis uses the actual prime weight. Compare Yu's centered
+agreement estimate \cite[Prop.~28]{yu9} and Section~\ref{sec:scope}.
 
 For arbitrary lists the $\log k$ term is necessary. Take $y=2k^2$,
 so $\Delta=0$ for large $k$ by the prime number theorem. Choose any
@@ -373,24 +371,133 @@ $W\le 2k^2\log(2k^2)$. The logarithm of the volume factor is at most
 $r\log(Nk)\ll \log k+\Delta^2/k^3$. This proves both assertions.
 \end{proof}
 
+\hsec{Comparison with the centered agreement method.}
+In Yu's notation \cite[Sec.~8.2]{yu9}, take the centering distribution
+to be uniform on $k$ labels at every prime. Give a start a vector with
+one nonzero entry $\sqrt{\log p}$ in the block for each prime $p$,
+in the position of its residue label. The squared norm is $W$.
+Centering each block subtracts $W/k$ from every inner product.
+Distinct starts then have inner product at most
+$k+1-W/k\le\Delta/k$, by divisibility at agreeing primes. The squared
+norm after centering is $(1-1/k)W$. Thus the one-sided moment argument
+of Yu applies with normalized inner product at most
+$\Delta/((k-1)W)$ in dimension $kN\ll k^3/\log k$. Indeed, using the
+larger of that bound and $(kN)^{-1/2}$ in his Lemma~27 gives moment order
+$O(1+\Delta^2/(k^3\log k))$. This recovers the order in
+Theorem~\ref{th:weighted} with the present labels. The radial proof above
+supplies an alternative finite inequality.
+
+\hsec{What changes with partial coverage.}
+The argument on the next page has no label for a prime missed by a start.
+Instead it forms a matrix only after sampling. Every surviving column
+has a position at every sampled prime. A second-moment estimate bounds
+the cost of retaining only those columns. Independent translations are
+fixed once per prime throughout the block. Allowing a different translation
+for every start would make the conclusion false, since $a_p(n)=n+1$
+would make every start hit every prime.
+
+\newpage
+\section{When different starts hit different primes}\label{sec:sample}
+For each prime $k<p<k^2$ prescribe an interval $a_p-\{1,\ldots,k\}$ modulo $p$.
+Say that $n$ hits $p$ when $n$ lies in this interval. Let $W(n)$ be the sum of
+$\log p$ over the primes it hits in this range.
+
+\begin{theorem}\label{th:sample}
+Suppose $0<\alpha=\alpha_k\le 1$ and $\log(1/\alpha)=o(\log k)$. Let $H$
+count the integers $\e^k\le n<\e^{k+1}$ with $W(n)\ge\alpha k^2$. Uniformly
+in the translations, as $k\to\infty$,
+\[
+ \log(1+H)\le (2+o(1))\big(\log 33+6\log(1/\alpha)\big)
+                   \frac{k}{\log k}=o(k).
+\]
+The hit sets can depend on $n$. No common prime is required.
+\end{theorem}
+
+\begin{proof}
+Fix $\epsilon>0$. Put $d=\lceil(2+\epsilon)k/\log k\rceil$ and $D=d+1$.
+Retain only primes at least $z=\alpha k^2/\log k$. Their total weight
+$W$ is $(1+o(1))k^2$, and the discarded weight $U$ is $o(\alpha k^2)$
+by the prime number theorem. Each counted start hits a random retained
+prime, drawn with probability $(\log p)/W$, with probability at least
+$\rho=\min(1,(\alpha k^2-U)/W)=(1+o(1))\alpha$.
+
+Keep a largest residue class of counted starts modulo $k+1$, of size
+$N\ge H/(k+1)$. Draw $t=2D$ primes independently with replacement.
+Let $R$ be the number of these $N$ starts hitting the whole sample.
+Then $\mathbb E R\ge N\rho^t$. Each survivor gives a column of its $t$
+hit positions, centered at $(k+1)/2$. Set $h=\rho^4 k/32$ and let $Z$
+count ordered pairs of survivors, including the diagonal, at sup distance
+at most $h$.
+
+For a fixed distinct pair, all retained primes hit by both with position
+difference $a$ divide $n-m+a$. For $|a|\le h$ this is nonzero and of
+absolute value at most $\e^{k+1}+k$. Thus one draw admits both with
+difference at most $h$ in absolute value with probability at most
+\[
+  (2h+1)(k+2)/W\le 3\rho^4/32=:\beta
+\]
+for large $k$, since $h\to\infty$. Independence gives
+$\mathbb E Z\le\mathbb E R+N^2\beta^t$.
+
+For every sample the centered columns span a space of dimension at most
+$D$. Indeed, remove duplicate rows and apply the rank argument of Section~2
+on the surviving starts, with lower cutoff $z=k^{2-o(1)}$. Restoring
+duplicates preserves rank. A subset at mutual distances greater than $h$
+has size at most $M=(1+(k-1)/h)^D\le(33/\rho^4)^D$ by the same volume
+argument. The graph joining survivors at distance at most $h$ has independence
+number at most $M$. A random ordering selects an independent set by taking
+vertices earlier than all their neighbors. Its expected size is
+$\sum_v 1/(1+\deg v)\ge R^2/Z$ for $R>0$ by Cauchy--Schwarz. Thus
+$R^2\le MZ$ also for $R=0$.
+
+Now $M(\beta/\rho^2)^t\le(297/1024)^D<1/2$. Consequently
+\[
+ (\mathbb E R)^2\le M\mathbb E Z\le M\mathbb E R+\tfrac12(\mathbb E R)^2 .
+\]
+This gives $H\le 2(k+1)(33/\rho^6)^D$. Take logarithms and let
+$\epsilon$ decrease to zero after the upper limit.
+\end{proof}
+
+\newpage
+\section{Scope, attribution and verification}\label{sec:scope}
+\hsec{Correction to the 23 December release.}
+The original release did not cite Yi Yu's earlier work. Yu published
+the coding exponent on 11 December \cite{yuc}, followed by the subpower
+bound and the rank, separation and volume proof \cite{yu}. Theorem~1 is
+his result. Theorems~2--4 give versions and proofs for translated intervals
+or arbitrary lists. We make no claim of priority for these estimates.
+Bitmatico's computational paper \cite[Sec.~5]{bit} led us to Yu's work.
+
+\hsec{Related results.}
+Yu's random deletion in \cite[Sec.~4.2]{yu9} allows $o(\log X)$ misses
+in a coding estimate. Lu \cite[Thm.~1]{lu} allows a sufficiently small
+fixed fraction of missed weight for natural intervals and obtains a stronger
+count there. Johnston and Naik \cite[Prop.~2.2]{jn} allow variable hit sets
+for general residue lists. For lists of size $k$, total weight
+$(1+o(1))k^2$ and a fixed hit fraction $0<c<1$, their denominator
+$(c^2-1+o(1))k$ fails the positivity hypothesis.
+
+\hsec{Consequence of Theorem~\ref{th:sample}.}
+Fix any $0<\alpha<1$. Up to $X$, at most $X^{o(1)}$ integers $n$ have
+the product of the distinct primes $k<p<k^2$ dividing
+$(n+1)\cdots(n+k)$ at least $\exp(\alpha k^2)$, where $k=\lfloor\log n\rfloor$.
+Take $a_p=0$ and sum over at most $1+\log X$ blocks.
+This count still permits an infinite sequence of isolated exceptions.
+
 \hsec{Formal verification.}
-The \href{\repo}{GitHub repository} contains the article, source files,
-Lean proofs and reproducible checks. In \texttt{Packing},
-\texttt{prod\_dvd\_det\_of\_row\_add} proves the divisibility of $T$ in
-Section~2. The remaining rank, separation and volume arguments are written.
-The theorem \texttt{finite\_sieve} proves the prime-hit specialization of
-the finite estimate in Section~6, including the partition by $s$ primes.
-Take $X=\lceil\e^{k+1}\rceil$ there. The declarations \texttt{weighted\_sieve} and
-\texttt{weighted\_prime\_hits} give \eqref{eq:mass} for residue labels and
-prime hits. Lean covers both lemmas. Parameter choices and asymptotic
-arguments are proved in the text.
+The \href{\repo}{original release} verifies determinant divisibility in
+Section~2, the two finite coding lemmas and the finite prime-hit estimates.
+The Lean proof of \texttt{sample\_count} in this revision verifies the last finite step
+in Theorem~5 and the constant $297/1024$ given the sample packing bound,
+the two estimates on expectations and $H\le(k+1)N$. The sampling model,
+geometry, prime estimates and limiting arguments are written proofs.
 
 \hsec{Attribution.}
 Javi Lopez used OpenAI Codex (GPT-6) extensively for the mathematical
 research, proof development, formalization, checks and writing.
 
-\begingroup\small
-\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\begingroup\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
 \bibitem{erdos} P. Erd\H os,
 \href{https://users.renyi.hu/~p_erdos/1979-23.pdf}{Some unconventional problems in number theory},
 \emph{Acta Math. Acad. Sci. Hungar.} \textbf{33} (1979), 71--80.
@@ -398,6 +505,17 @@ See also \href{https://www.erdosproblems.com/1181}{Problem 1181}.
 \bibitem{kiral} B. C. K\i ral,
 \href{https://aixiv.online/abs/2611.03224}{An exceptional-set bound for Erd\H os problem 1181},
 preprint, 27 November 2026, \href{https://zenodo.org/records/24596565}{Zenodo 24596565}.
+\bibitem{yuc} Y. Yu, Erd\H os problem 1181, coding estimate,
+\href{https://zenodo.org/records/25095400}{Zenodo 25095400}, 11 December 2026.
+\bibitem{yu} Y. Yu, Erd\H os problem 1181, subpower estimate,
+\href{https://zenodo.org/records/25097915}{Zenodo 25097915}, 11 December 2026.
+\bibitem{yu9} Y. Yu, Erd\H os problem 1181, compressed failures and gaps,
+\href{https://zenodo.org/records/25108304}{Zenodo 25108304}, 11 December 2026.
+\bibitem{bit} Bitmatico, Exact maxima for Erd\H os problem 1181, $20\le k\le32$,
+\href{https://zenodo.org/records/25579850}{Zenodo 25579850}, 23 December 2026.
+\bibitem{jn} D. R. Johnston and S. Naik,
+\href{https://arxiv.org/abs/2610.08569}{The least prime with a given primitive root and a variant of the larger sieve},
+arXiv:2610.08569 (2026).
 \bibitem{lu} Z. Lu,
 \href{https://zenodo.org/records/25556706}{The least prime missing from a short product},
 preprint, 23 December 2026, Zenodo 25556706.

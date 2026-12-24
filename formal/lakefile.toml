@@ -28,3 +28,6 @@ name = "Weighted"
 
 [[lean_lib]]
 name = "RankDiv"
+
+[[lean_lib]]
+name = "Sampling"

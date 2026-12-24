@@ -2,11 +2,12 @@ module
 
 public import Weighted
 public import RankDiv
+public import Sampling
 
 public section
 set_option autoImplicit false
 
-/-! Independent type checks of the four arithmetic interfaces. -/
+/-! Independent type checks of the arithmetic and sampling interfaces. -/
 
 open Packing Finset
 namespace Interfaces
@@ -54,6 +55,17 @@ theorem det_step {ι : Type} [Fintype ι] [DecidableEq ι]
     (∏ i, p i) ∣ M.det :=
   Packing.prod_dvd_det_of_row_add M p h
 
+theorem sample_count {ι : Type*} (S : Finset ι) (w R Z : ι → ℝ)
+    (D : ℕ) (hD : 0 < D) (ρ : ℝ) (hρ : 0 < ρ) (N H K : ℝ)
+    (hN : 0 ≤ N) (hK : 0 ≤ K) (hclass : H ≤ K * N)
+    (hw : ∀ i ∈ S, 0 ≤ w i) (hs : ∑ i ∈ S, w i = 1)
+    (hfirst : N * ρ ^ (2 * D) ≤ ∑ i ∈ S, w i * R i)
+    (hpairs : ∑ i ∈ S, w i * Z i ≤
+      (∑ i ∈ S, w i * R i) + N ^ 2 * (3 * ρ ^ 4 / 32) ^ (2 * D))
+    (hpack : ∀ i ∈ S, R i ^ 2 ≤ (33 / ρ ^ 4) ^ D * Z i) :
+    H ≤ 2 * K * (33 / ρ ^ 6) ^ D :=
+  Packing.sample_count S w R Z D hD ρ hρ N H K hN hK hclass hw hs hfirst hpairs hpack
+
 end Interfaces
 
 #print axioms Packing.hamming_packing
@@ -83,3 +95,6 @@ end
 #print axioms Packing.prod_dvd_det_of_row_add_mul
 #print axioms Packing.prod_dvd_det_of_row_add
 #print axioms Packing.prod_dvd_det_of_row_sub
+#print axioms Packing.sample_moment
+#print axioms Packing.sample_coefficient
+#print axioms Packing.sample_count
